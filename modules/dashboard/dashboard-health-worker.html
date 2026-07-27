@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Worker Dashboard - Healthcare & Medical Camp Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../../assets/../../assets/css/style.css?v=1.3" rel="stylesheet">
+    <link href="../../assets/css/medservices-app.css?v=20260724-6" rel="stylesheet">
+</head>
+<body>
+    <!-- Page Loading Animation -->
+    <div class="page-loader">
+        <div class="spinner-medical"></div>
+    </div>
+
+    <!-- App Wrapper -->
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="app-sidebar">
+            <div class="sidebar-logo">
+                <img src="../../assets/images/logo/logo.png" alt="Logo">
+                <span>HMCMS</span>
+            </div>
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-bs-toggle="modal" data-bs-target="#registerPatientModal">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Patient Registration</span>
+                </a>
+                <a href="#" class="menu-item" onclick="showToast('Navigation', 'Appointments queue list')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="#" class="menu-item" onclick="showToast('Navigation', 'Camp attendance logs')">
+                    <i class="fas fa-clipboard-user"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="#" class="menu-item" onclick="showToast('Navigation', 'Camp duty assignments')">
+                    <i class="fas fa-tasks"></i>
+                    <span>Camp Management</span>
+                </a>
+                <a href="#" class="menu-item" onclick="showToast('Navigation', 'Medical Records repository')">
+                    <i class="fas fa-file-medical"></i>
+                    <span>Medical Records</span>
+                </a>
+                <a href="#" class="menu-item" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item logout-trigger text-danger">
+                    <i class="fas fa-sign-out-alt text-danger"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="app-header d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-light p-2 border-0" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <!-- Search Bar -->
+                    <div class="search-box-wrapper d-none d-md-block">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="form-control" id="dashboardTableSearch" placeholder="Search registered patients...">
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Live Time & Date -->
+                    <div id="headerClock" class="header-clock d-none d-lg-block me-3"></div>
+
+                    <!-- Notifications Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-light rounded-circle position-relative p-2 border-0" type="button" data-bs-toggle="dropdown">
+                            <i class="far fa-bell"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning border border-light" style="padding: 0.35em;">
+                                2
+                            </span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-3" style="width: 320px; border-radius: 12px;">
+                            <h6 class="mb-3 fw-bold">Notifications</h6>
+                            <div class="d-flex flex-column gap-3">
+                                <div class="d-flex gap-2 align-items-start">
+                                    <span class="stat-icon blue p-1 rounded-circle flex-shrink-0"><i class="fas fa-user-plus fs-6"></i></span>
+                                    <div>
+                                        <p class="mb-0 fw-bold small">Camp Attendance Target</p>
+                                        <span class="text-muted small">80% patient check-in threshold reached.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Profile Menu -->
+                    <div class="dropdown">
+                        <div class="profile-dropdown-btn" data-bs-toggle="dropdown">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150" alt="Health Worker Profile">
+                            <div class="d-none d-lg-block">
+                                <h6 class="mb-0" id="navUsername" style="font-size: 0.85rem; font-weight: 600;">Nurse Clara</h6>
+                                <span class="text-muted small">Senior Health Worker</span>
+                            </div>
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2 p-2" style="border-radius: 10px;">
+                            <li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#editProfileModal"><i class="far fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#changePasswordModal"><i class="fas fa-key me-2"></i>Change Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 logout-trigger text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="content-body">
+                <!-- Welcome Section -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="mb-1 text-dark fw-bold">Health Worker Field Desk</h4>
+                        <p class="text-muted mb-0">Register patients on-site, issue tokens, and verify check-in statuses.</p>
+                    </div>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerPatientModal">
+                        <i class="fas fa-user-plus me-2"></i>New Patient Registration
+                    </button>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card blue h-100 p-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-muted small fw-semibold text-uppercase">Total Registrations</span>
+                                    <h3 class="mb-0 mt-1 fw-bold">420</h3>
+                                </div>
+                                <div class="stat-icon blue">
+                                    <i class="fas fa-id-card"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card green h-100 p-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-muted small fw-semibold text-uppercase">Today's Appointments</span>
+                                    <h3 class="mb-0 mt-1 fw-bold">28</h3>
+                                </div>
+                                <div class="stat-icon green">
+                                    <i class="fas fa-calendar-day"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card teal h-100 p-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-muted small fw-semibold text-uppercase">Checked-In Patients</span>
+                                    <h3 class="mb-0 mt-1 fw-bold">22</h3>
+                                </div>
+                                <div class="stat-icon teal">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card warning h-100 p-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-muted small fw-semibold text-uppercase">Active Camp Duty</span>
+                                    <h3 class="mb-0 mt-1 fw-bold">Camp Sunshine</h3>
+                                </div>
+                                <div class="stat-icon warning">
+                                    <i class="fas fa-map-pin"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row g-4 mb-4">
+                    <!-- Chart 1: Registration Trend -->
+                    <div class="col-lg-6">
+                        <div class="card p-3 border-0 h-100">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <h6 class="mb-0 fw-bold">Patient Registration Trend</h6>
+                                <span class="badge bg-light text-primary">Daily Overview</span>
+                            </div>
+                            <div style="height: 300px; position: relative;">
+                                <canvas id="registrationTrendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Chart 2: Attendance Ratio -->
+                    <div class="col-lg-6">
+                        <div class="card p-3 border-0 h-100">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <h6 class="mb-0 fw-bold">Today's Camp Attendance Ratio</h6>
+                                <span class="badge bg-light text-success">Active Camp</span>
+                            </div>
+                            <div style="height: 300px; position: relative;">
+                                <canvas id="attendanceRatioChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsive Tables -->
+                <div class="card border-0 mb-4">
+                    <div class="card-header bg-white border-0 py-3 d-flex align-items-center justify-content-between">
+                        <h6 class="mb-0 fw-bold text-dark">Recent Patient Check-In Logs</h6>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#registerPatientModal"><i class="fas fa-plus me-1"></i>Register Patient</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light text-muted">
+                                <tr>
+                                    <th>Token ID</th>
+                                    <th>Patient Name</th>
+                                    <th>Phone / Contact</th>
+                                    <th>Camp Location</th>
+                                    <th>Time Logged</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge bg-primary">#TK-101</span></td>
+                                    <td><span class="fw-semibold text-dark">Robert Vance</span></td>
+                                    <td>+1 (555) 234-5678</td>
+                                    <td>Camp Sunshine (Sector 4)</td>
+                                    <td>09:15 AM</td>
+                                    <td><span class="badge badge-success">Checked In</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-light" onclick="showToast('Print', 'Printing Consultation Token #TK-101')"><i class="fas fa-print me-1"></i>Token</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-primary">#TK-102</span></td>
+                                    <td><span class="fw-semibold text-dark">Maria Garcia</span></td>
+                                    <td>+1 (555) 987-6543</td>
+                                    <td>Camp Sunshine (Sector 4)</td>
+                                    <td>09:30 AM</td>
+                                    <td><span class="badge badge-success">Checked In</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-light" onclick="showToast('Print', 'Printing Consultation Token #TK-102')"><i class="fas fa-print me-1"></i>Token</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-secondary">#TK-105</span></td>
+                                    <td><span class="fw-semibold text-dark">Eleanor Vance</span></td>
+                                    <td>+1 (555) 443-1122</td>
+                                    <td>Camp Sunshine (Sector 4)</td>
+                                    <td>Pending</td>
+                                    <td><span class="badge badge-warning">Awaiting Arrival</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success" onclick="showToast('Check In', 'Checked in Eleanor Vance! Issued Token #TK-105')">Check In Now</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                <p class="mb-0">&copy; 2026 Healthcare & Medical Camp Management System | Developed for College Project</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modals System -->
+    <!-- 1. Edit Profile Modal -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="profileEditForm">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title fw-bold">Edit Profile Info</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" value="Nurse Clara" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Role Title</label>
+                            <input type="text" class="form-control" value="Senior Health Worker" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" value="clara@hmcms.org" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" value="+1 (555) 019-3388" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Change Password Modal -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="changePasswordForm">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title fw-bold">Change Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="oldPassword" class="form-label">Old Password</label>
+                            <input type="password" class="form-control" id="oldPassword" placeholder="••••••••" required>
+                            <div class="invalid-feedback">Old password is required.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="newPassword" placeholder="Minimum 8 characters" required>
+                            <div class="invalid-feedback">Password must be at least 8 characters long.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" placeholder="••••••••" required>
+                            <div class="invalid-feedback">Passwords do not match.</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Register Patient Modal -->
+    <div class="modal fade" id="registerPatientModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form onsubmit="event.preventDefault(); bootstrap.Modal.getInstance(document.getElementById('registerPatientModal')).hide(); showToast('Patient Registered', 'Registered new patient successfully! Generated Token #TK-106');">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title fw-bold"><i class="fas fa-user-plus text-primary me-2"></i>New Patient Registration</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Patient Full Name</label>
+                            <input type="text" class="form-control" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="row">
+                            <div class="col mb-3">
+                                <label class="form-label">Age</label>
+                                <input type="number" class="form-control" placeholder="35" required>
+                            </div>
+                            <div class="col mb-3">
+                                <label class="form-label">Gender</label>
+                                <select class="form-select" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" placeholder="+1 (555) 000-0000" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Select Medical Camp</label>
+                            <select class="form-select" required>
+                                <option value="Camp Sunshine">Camp Sunshine - Sector 4</option>
+                                <option value="Community Eye Camp">Community Eye Camp - East District</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Initial Symptoms / Vitals Notes</label>
+                            <textarea class="form-control" rows="2" placeholder="e.g. Mild fever, blood pressure 120/80"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Complete Registration</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Dashboard JS -->
+    <script src="../../assets/../../assets/../../assets/js/dashboard.js"></script>
+    <!-- Charts Initialization -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Chart 1: Registration Trend
+            const ctx1 = document.getElementById('registrationTrendChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Registrations',
+                        data: [30, 45, 60, 50, 70, 95, 70],
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { grid: { color: '#f1f5f9' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 2: Attendance Ratio
+            const ctx2 = document.getElementById('attendanceRatioChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Checked-In', 'Pending', 'No-Show'],
+                    datasets: [{
+                        data: [22, 6, 2],
+                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

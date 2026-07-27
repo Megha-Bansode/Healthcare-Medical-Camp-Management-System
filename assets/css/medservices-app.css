@@ -1,0 +1,1340 @@
+:root {
+    --med-app-navy: #004861;
+    --med-app-navy-deep: #06374b;
+    --med-app-blue: #00a3c8;
+    --med-app-teal: #00a8a8;
+    --med-app-sky: #eef9fc;
+    --med-app-border: #d6e8ee;
+    --med-app-muted: #607787;
+    --med-app-shadow: 0 14px 38px rgba(0, 72, 97, .09);
+    --med-app-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+body:not(.clinical-auth-page) {
+    color: #16394a;
+    background:
+        radial-gradient(circle at 94% 4%, rgba(0, 163, 200, .09), transparent 25rem),
+        #f4fafc !important;
+}
+
+body:not(.clinical-auth-page) .main-content,
+body:not(.clinical-auth-page) #content-wrapper,
+body.portal-page main {
+    background: transparent !important;
+}
+
+body:not(.clinical-auth-page) .content-body,
+body.portal-page .portal-content {
+    position: relative;
+}
+
+body:not(.clinical-auth-page) .app-header,
+body:not(.clinical-auth-page) .top-header,
+body.portal-page .portal-topbar {
+    border: 1px solid var(--med-app-border) !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, .94) !important;
+    box-shadow: 0 9px 28px rgba(0, 72, 97, .07) !important;
+    backdrop-filter: blur(18px) saturate(145%);
+}
+
+body:not(.clinical-auth-page) .app-header::before,
+body:not(.clinical-auth-page) .top-header::before,
+body.portal-page .portal-topbar::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    border-radius: 8px 8px 0 0;
+    content: "";
+    background: linear-gradient(90deg, var(--med-app-navy), var(--med-app-blue), var(--med-app-teal));
+}
+
+body:not(.clinical-auth-page) h1,
+body:not(.clinical-auth-page) h2,
+body:not(.clinical-auth-page) h3,
+body.portal-page h1,
+body.portal-page h2,
+body.portal-page h3 {
+    color: var(--med-app-navy);
+}
+
+body:not(.clinical-auth-page) .text-muted,
+body:not(.clinical-auth-page) .text-secondary,
+body.portal-page .text-secondary {
+    color: var(--med-app-muted) !important;
+}
+
+body:not(.clinical-auth-page) .card,
+body:not(.clinical-auth-page) .resource-card,
+body:not(.clinical-auth-page) .resource-metric,
+body:not(.clinical-auth-page) .stat-card,
+body.portal-page .portal-card,
+body.portal-page .metric-card,
+body.portal-page .patient-card,
+body.portal-page .section-card {
+    border: 1px solid var(--med-app-border) !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, .97) !important;
+    box-shadow: var(--med-app-shadow) !important;
+    transition:
+        transform .35s var(--med-app-ease),
+        box-shadow .35s ease,
+        border-color .35s ease !important;
+}
+
+body:not(.clinical-auth-page) .card:hover,
+body:not(.clinical-auth-page) .resource-card:hover,
+body:not(.clinical-auth-page) .resource-metric:hover,
+body.portal-page .portal-card:hover,
+body.portal-page .metric-card:hover {
+    border-color: rgba(0, 163, 200, .48) !important;
+    box-shadow: 0 20px 48px rgba(0, 72, 97, .14) !important;
+    transform: translateY(-5px);
+}
+
+body:not(.clinical-auth-page) .btn,
+body.portal-page .btn,
+body.portal-page button:not(.mobile-nav-toggle):not(.notification-button):not(.theme-toggle) {
+    border-radius: 5px !important;
+    transition:
+        transform .25s var(--med-app-ease),
+        box-shadow .25s ease,
+        background .25s ease !important;
+}
+
+body:not(.clinical-auth-page) .btn:hover,
+body.portal-page .btn:hover {
+    transform: translateY(-2px);
+}
+
+body:not(.clinical-auth-page) .btn-primary,
+body.portal-page .btn-primary,
+body.portal-page .portal-primary-action {
+    border-color: transparent !important;
+    color: #fff !important;
+    background: linear-gradient(135deg, var(--med-app-blue), #087eb5) !important;
+    box-shadow: 0 10px 24px rgba(0, 163, 200, .22) !important;
+}
+
+body:not(.clinical-auth-page) .form-control,
+body:not(.clinical-auth-page) .form-select,
+body:not(.clinical-auth-page) .input-group-text,
+body.portal-page .form-control,
+body.portal-page .form-select {
+    min-height: 46px;
+    border-color: var(--med-app-border) !important;
+    border-radius: 5px !important;
+    color: #173b4d !important;
+    background-color: #fff !important;
+}
+
+body:not(.clinical-auth-page) .form-control:focus,
+body:not(.clinical-auth-page) .form-select:focus,
+body.portal-page .form-control:focus,
+body.portal-page .form-select:focus {
+    border-color: var(--med-app-blue) !important;
+    box-shadow: 0 0 0 4px rgba(0, 163, 200, .12) !important;
+}
+
+body:not(.clinical-auth-page) .table-responsive,
+body.portal-page .table-responsive {
+    overflow: hidden;
+    border: 1px solid var(--med-app-border);
+    border-radius: 8px !important;
+    background: #fff;
+    box-shadow: var(--med-app-shadow);
+}
+
+body:not(.clinical-auth-page) .table thead th,
+body.portal-page .table thead th {
+    border-color: rgba(255,255,255,.12) !important;
+    color: #fff !important;
+    background: var(--med-app-navy) !important;
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+body:not(.clinical-auth-page) .table tbody tr,
+body.portal-page .table tbody tr {
+    transition: background .22s ease, transform .22s var(--med-app-ease);
+}
+
+body:not(.clinical-auth-page) .table tbody tr:hover,
+body.portal-page .table tbody tr:hover {
+    background: #eef9fc !important;
+}
+
+body:not(.clinical-auth-page) .badge,
+body.portal-page .badge {
+    border-radius: 999px !important;
+}
+
+body:not(.clinical-auth-page) .app-sidebar,
+body:not(.clinical-auth-page) #sidebar,
+body.portal-page .role-aware-sidebar {
+    border-right: 1px solid var(--med-app-border) !important;
+    color: var(--med-app-navy) !important;
+    background:
+        radial-gradient(circle at 28% 0, rgba(0,163,200,.12), transparent 15rem),
+        linear-gradient(180deg, #fff 0%, #f4fbfd 55%, #eaf6fa 100%) !important;
+    box-shadow: 14px 0 38px rgba(0, 72, 97, .09) !important;
+}
+
+body .role-aware-sidebar.app-sidebar {
+    width: var(--sidebar-width) !important;
+    padding: 22px 14px 18px !important;
+    transition: width .42s var(--med-app-ease), flex-basis .42s var(--med-app-ease), transform .42s var(--med-app-ease), box-shadow .35s ease !important;
+}
+
+body .role-aware-sidebar .role-sidebar-brand {
+    position: relative;
+    min-height: 74px;
+    margin-bottom: 12px !important;
+    padding: 4px 6px 17px !important;
+    border-bottom-color: var(--med-app-border) !important;
+    color: var(--med-app-navy) !important;
+}
+
+body .role-aware-sidebar .brand-logo-frame img {
+    border: 1px solid var(--med-app-border);
+    border-radius: 8px !important;
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(0,72,97,.12);
+}
+
+body .role-aware-sidebar .brand-logo-text {
+    color: var(--med-app-navy) !important;
+}
+
+body .role-aware-sidebar .brand-logo-copy small {
+    display: block !important;
+    color: #668493 !important;
+    font-size: 9px !important;
+    letter-spacing: .035em !important;
+    line-height: 1.25 !important;
+    text-transform: none !important;
+}
+
+body .role-aware-sidebar .role-sidebar-context {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    gap: 10px;
+    margin: 0 2px 14px;
+    padding: 10px;
+    border: 1px solid var(--med-app-border);
+    border-radius: 6px;
+    color: var(--med-app-navy);
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 7px 18px rgba(0,72,97,.05);
+    overflow: hidden;
+    transition: padding .3s var(--med-app-ease), opacity .2s ease, max-height .35s var(--med-app-ease);
+}
+
+body .role-aware-sidebar .role-sidebar-context-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border-radius: 5px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--med-app-blue), var(--med-app-teal));
+}
+
+body .role-aware-sidebar .role-sidebar-context > span:last-child {
+    display: grid;
+    min-width: 0;
+}
+
+body .role-aware-sidebar .role-sidebar-context small {
+    color: #71909e;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+body .role-aware-sidebar .role-sidebar-context strong {
+    overflow: hidden;
+    margin-top: 2px;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body .role-aware-sidebar .role-sidebar-nav {
+    position: relative;
+    gap: 4px !important;
+    padding-top: 4px !important;
+}
+
+body .role-aware-sidebar .role-sidebar-nav::before {
+    display: none;
+    content: none;
+}
+
+body .role-aware-sidebar .role-sidebar-nav a {
+    min-height: 45px;
+    border-radius: 5px !important;
+    padding-block: 10px !important;
+    color: #31566a !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: color .24s ease, background .24s ease, transform .38s var(--med-app-ease), opacity .38s ease, box-shadow .25s ease !important;
+    transition-delay: var(--sidebar-item-delay, 0ms) !important;
+}
+
+body .role-aware-sidebar.sidebar-is-ready .role-sidebar-nav a {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+body .role-aware-sidebar .role-sidebar-nav a::before {
+    position: absolute;
+    inset: 6px auto 6px 0;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    content: "";
+    background: #8ff0f2;
+    opacity: 0;
+    transform: scaleY(.3);
+    transition: opacity .25s ease, transform .3s var(--med-app-ease);
+}
+
+body .role-aware-sidebar .role-sidebar-nav a:hover::before,
+body .role-aware-sidebar .role-sidebar-nav a.active::before {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+body .role-aware-sidebar .role-sidebar-nav a:hover {
+    color: #0088a7 !important;
+    background: rgba(0,163,200,.08) !important;
+    transform: translateX(3px);
+}
+
+body .role-aware-sidebar .role-sidebar-nav a.active {
+    color: #fff !important;
+    background: linear-gradient(135deg, #00a3c8, #1185bd) !important;
+    box-shadow: 0 8px 18px rgba(0, 163, 200, .2) !important;
+}
+
+body .role-aware-sidebar .role-sidebar-nav a i {
+    width: 23px !important;
+    color: #1798b7 !important;
+    transition: color .25s ease, transform .32s var(--med-app-ease) !important;
+}
+
+body .role-aware-sidebar .role-sidebar-nav a:hover i,
+body .role-aware-sidebar .role-sidebar-nav a.active i {
+    transform: translateY(-2px) scale(1.08);
+}
+
+body .role-aware-sidebar .role-sidebar-nav a:hover i {
+    color: #008cab !important;
+}
+
+body .role-aware-sidebar .role-sidebar-nav a.active i {
+    color: #fff !important;
+}
+
+body .role-aware-sidebar .role-sidebar-nav a span,
+body .role-aware-sidebar .brand-logo-copy {
+    display: block !important;
+    overflow: hidden;
+    max-width: 190px;
+    opacity: 1;
+    white-space: nowrap;
+    transition: max-width .32s var(--med-app-ease), opacity .2s ease, transform .32s var(--med-app-ease) !important;
+}
+
+body.sidebar-collapsed .role-aware-sidebar.app-sidebar {
+    width: var(--sidebar-collapsed-width) !important;
+    flex-basis: var(--sidebar-collapsed-width) !important;
+}
+
+body.sidebar-collapsed .role-aware-sidebar .role-sidebar-nav::before {
+    opacity: 0;
+}
+
+body.sidebar-collapsed .role-aware-sidebar .role-sidebar-context {
+    max-height: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+}
+
+body.sidebar-collapsed .role-aware-sidebar .role-sidebar-nav a span,
+body.sidebar-collapsed .role-aware-sidebar .brand-logo-copy {
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-8px);
+}
+
+body.sidebar-collapsed .role-aware-sidebar .role-sidebar-nav a {
+    justify-content: center !important;
+    padding-inline: 8px !important;
+}
+
+body .role-aware-sidebar .role-sidebar-divider {
+    margin-block: 12px 7px;
+    background: var(--med-app-border);
+}
+
+body .role-aware-sidebar .role-sidebar-logout {
+    color: #bb4055 !important;
+}
+
+body .role-aware-sidebar .role-sidebar-logout:hover {
+    color: #9f2339 !important;
+    background: rgba(239, 109, 122, .12) !important;
+}
+
+body .role-aware-sidebar .mobile-nav-close {
+    border: 1px solid var(--med-app-border) !important;
+    border-radius: 5px !important;
+    color: var(--med-app-navy) !important;
+    background: #fff !important;
+    transition: transform .3s var(--med-app-ease), background .25s ease !important;
+}
+
+body .role-aware-sidebar .mobile-nav-close:hover {
+    background: var(--med-app-blue) !important;
+    transform: rotate(90deg);
+}
+
+.sidebar-overlay {
+    border: 0;
+    background: rgba(0, 37, 51, .62) !important;
+    backdrop-filter: blur(4px);
+    transition: opacity .35s ease !important;
+}
+
+/* Legacy dashboard and standalone clinical sidebars */
+body .app-sidebar:not(.role-aware-sidebar),
+html.neo-ui body .sidebar:not(.role-aware-sidebar) {
+    border-right: 1px solid var(--med-app-border) !important;
+    color: var(--med-app-navy) !important;
+    background:
+        radial-gradient(circle at 28% 0, rgba(0,163,200,.12), transparent 15rem),
+        linear-gradient(180deg, #fff, #f4fbfd 58%, #eaf6fa) !important;
+    box-shadow: 14px 0 38px rgba(0,72,97,.09) !important;
+}
+
+body .app-sidebar:not(.role-aware-sidebar) .sidebar-logo {
+    border-bottom-color: var(--med-app-border) !important;
+    color: var(--med-app-navy) !important;
+}
+
+body .app-sidebar:not(.role-aware-sidebar) .sidebar-logo img {
+    border: 1px solid var(--med-app-border);
+    border-radius: 8px;
+    background: #fff;
+}
+
+body .app-sidebar:not(.role-aware-sidebar) .sidebar-menu .menu-item,
+body .app-sidebar:not(.role-aware-sidebar) .sidebar-footer .menu-item,
+html.neo-ui body .sidebar:not(.role-aware-sidebar) > a {
+    border-radius: 5px !important;
+    color: #31566a !important;
+    background: transparent !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-weight: 700 !important;
+    transition: color .24s ease, background .24s ease, transform .3s var(--med-app-ease), box-shadow .25s ease !important;
+}
+
+body .app-sidebar:not(.role-aware-sidebar) .menu-item i,
+html.neo-ui body .sidebar:not(.role-aware-sidebar) > a i {
+    color: #1798b7 !important;
+}
+
+body .app-sidebar:not(.role-aware-sidebar) .menu-item:hover,
+html.neo-ui body .sidebar:not(.role-aware-sidebar) > a:hover {
+    color: #0088a7 !important;
+    background: rgba(0,163,200,.08) !important;
+    transform: translateX(3px);
+}
+
+body .app-sidebar:not(.role-aware-sidebar) .menu-item.active,
+html.neo-ui body .sidebar:not(.role-aware-sidebar) > a.active {
+    color: #fff !important;
+    background: linear-gradient(135deg, #00a3c8, #1185bd) !important;
+    box-shadow: 0 8px 18px rgba(0,163,200,.2) !important;
+}
+
+body .app-sidebar:not(.role-aware-sidebar) .menu-item.active i,
+html.neo-ui body .sidebar:not(.role-aware-sidebar) > a.active i {
+    color: #fff !important;
+}
+
+html.neo-ui body .sidebar:not(.role-aware-sidebar) .brand {
+    border-bottom: 1px solid var(--med-app-border) !important;
+    color: var(--med-app-navy) !important;
+}
+
+html.neo-ui body .sidebar:not(.role-aware-sidebar) .brand-mark {
+    color: #fff !important;
+    background: linear-gradient(135deg, var(--med-app-blue), var(--med-app-teal)) !important;
+}
+
+html.neo-ui body .sidebar:not(.role-aware-sidebar) .nav-label {
+    color: #668493 !important;
+}
+
+/* One definitive sidebar skin for every authenticated PHP page. */
+html body .diagnosis-sidebar {
+    box-sizing: border-box !important;
+    display: flex !important;
+    width: var(--sidebar-width) !important;
+    height: 100vh !important;
+    min-height: 0 !important;
+    flex-direction: column !important;
+    padding: 22px 14px 18px !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-right: 1px solid var(--med-app-border) !important;
+    color: var(--med-app-navy) !important;
+    background:
+        radial-gradient(circle at 28% 0, rgba(0,163,200,.12), transparent 15rem),
+        linear-gradient(180deg, #fff, #f4fbfd 58%, #eaf6fa) !important;
+    box-shadow: 14px 0 38px rgba(0,72,97,.09) !important;
+    font-family: Inter, system-ui, sans-serif !important;
+}
+
+html body .diagnosis-sidebar .role-sidebar-brand {
+    display: flex !important;
+    min-height: 74px !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 0 0 12px !important;
+    padding: 4px 6px 17px !important;
+    border-bottom: 1px solid var(--med-app-border) !important;
+    color: var(--med-app-navy) !important;
+    background: transparent !important;
+}
+
+html body .diagnosis-sidebar .brand-logo-copy {
+    display: grid !important;
+    min-width: 0 !important;
+    max-width: calc(var(--sidebar-width) - 92px) !important;
+}
+
+html body .diagnosis-sidebar .brand-logo-text {
+    color: var(--med-app-navy) !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+}
+
+html body .diagnosis-sidebar .brand-logo-copy small {
+    display: block !important;
+    overflow: hidden !important;
+    max-width: 100% !important;
+    margin-top: 4px !important;
+    color: #668493 !important;
+    font-size: 8px !important;
+    font-weight: 650 !important;
+    letter-spacing: .02em !important;
+    text-overflow: ellipsis !important;
+    text-transform: none !important;
+    white-space: nowrap !important;
+}
+
+html body .diagnosis-sidebar .role-sidebar-nav {
+    display: grid !important;
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    align-content: start !important;
+    gap: 4px !important;
+    padding: 4px 3px 0 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+html body .diagnosis-sidebar .role-sidebar-nav a {
+    display: flex !important;
+    min-height: 45px !important;
+    align-items: center !important;
+    gap: 11px !important;
+    padding: 10px 12px !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    color: #31566a !important;
+    background: transparent !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+html body .diagnosis-sidebar .role-sidebar-nav a:hover {
+    color: #0088a7 !important;
+    background: rgba(0,163,200,.08) !important;
+}
+
+html body .diagnosis-sidebar .role-sidebar-nav a.active {
+    color: #fff !important;
+    background: linear-gradient(135deg, #00a3c8, #1185bd) !important;
+    box-shadow: 0 8px 18px rgba(0,163,200,.2) !important;
+}
+
+html body .diagnosis-sidebar .role-sidebar-nav a i {
+    width: 23px !important;
+    color: #1798b7 !important;
+    text-align: center !important;
+}
+
+html body .diagnosis-sidebar .role-sidebar-nav a.active i {
+    color: #fff !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-brand,
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .brand-logo-text {
+    color: var(--med-app-navy) !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .brand-logo-copy small {
+    color: #668493 !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-context {
+    color: var(--med-app-navy) !important;
+    background: rgba(255,255,255,.86) !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-context small {
+    color: #668493 !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-context strong {
+    color: var(--med-app-navy) !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-nav a:not(.active):not(.role-sidebar-logout) {
+    color: #31566a !important;
+    background: transparent !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-nav a:not(.active):not(.role-sidebar-logout) i {
+    color: #1798b7 !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-nav a:not(.active):not(.role-sidebar-logout):hover {
+    color: #0088a7 !important;
+    background: rgba(0,163,200,.08) !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-nav a.active {
+    color: #fff !important;
+    background: linear-gradient(135deg, #00a3c8, #1185bd) !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-nav a.active i {
+    color: #fff !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-nav .role-sidebar-logout {
+    color: #bb4055 !important;
+}
+
+html body .role-aware-sidebar.app-sidebar.diagnosis-sidebar .role-sidebar-nav .role-sidebar-logout i {
+    color: #d75568 !important;
+}
+
+html body.sidebar-collapsed .diagnosis-sidebar {
+    width: var(--sidebar-collapsed-width) !important;
+    flex-basis: var(--sidebar-collapsed-width) !important;
+    padding-inline: 8px !important;
+}
+
+@media (max-width: 991.98px) {
+    html body .diagnosis-sidebar {
+        position: fixed !important;
+        inset: 0 auto 0 0 !important;
+        z-index: 1200 !important;
+        width: min(310px, 86vw) !important;
+        height: 100dvh !important;
+        padding: max(64px, calc(env(safe-area-inset-top) + 52px)) 14px max(18px, env(safe-area-inset-bottom)) !important;
+        transform: translate3d(-105%, 0, 0);
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    html.mobile-nav-open body .diagnosis-sidebar,
+    body.sidebar-open .diagnosis-sidebar {
+        transform: translate3d(0, 0, 0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+}
+
+body:not(.clinical-auth-page) .app-sidebar .nav-link,
+body:not(.clinical-auth-page) #sidebar .nav-link,
+body.portal-page .role-aware-sidebar .nav-link {
+    border-radius: 5px !important;
+    color: #416476 !important;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .role-sidebar-brand {
+    align-items: center !important;
+    color: var(--med-app-navy) !important;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .brand-logo-copy {
+    display: grid !important;
+    min-width: 0 !important;
+    max-width: calc(var(--sidebar-width) - 92px) !important;
+    align-content: center;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .brand-logo-text {
+    color: var(--med-app-navy) !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .brand-logo-copy small {
+    display: block !important;
+    overflow: hidden !important;
+    max-width: 100% !important;
+    margin-top: 4px !important;
+    color: #668493 !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: 8px !important;
+    font-weight: 650 !important;
+    letter-spacing: .02em !important;
+    line-height: 1.2 !important;
+    text-overflow: ellipsis;
+    text-transform: none !important;
+    white-space: nowrap !important;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .role-sidebar-nav a {
+    color: #31566a !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .role-sidebar-nav a i {
+    color: #1798b7 !important;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .role-sidebar-nav a:hover {
+    color: #0088a7 !important;
+    background: rgba(0,163,200,.08) !important;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .role-sidebar-nav a:hover i {
+    color: #008cab !important;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .role-sidebar-nav a.active {
+    color: #fff !important;
+    background: linear-gradient(135deg, #00a3c8, #1185bd) !important;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .role-sidebar-nav a.active i {
+    color: #fff !important;
+}
+
+html.neo-ui body.portal-page .role-aware-sidebar.portal-sidebar .role-sidebar-logout {
+    color: #bb4055 !important;
+}
+
+body:not(.clinical-auth-page) .app-sidebar .nav-link:hover,
+body:not(.clinical-auth-page) #sidebar .nav-link:hover,
+body.portal-page .role-aware-sidebar .nav-link:hover {
+    color: var(--med-app-navy) !important;
+    background: rgba(0,163,200,.09) !important;
+    box-shadow: none;
+}
+
+body:not(.clinical-auth-page) .app-sidebar .nav-link.active,
+body:not(.clinical-auth-page) #sidebar .nav-link.active,
+body.portal-page .role-aware-sidebar .nav-link.active {
+    color: #fff !important;
+    background: linear-gradient(135deg, var(--med-app-blue), #087eb5) !important;
+    box-shadow: 0 9px 20px rgba(0, 163, 200, .22);
+}
+
+body.portal-page .page-heading,
+body.portal-page .portal-page-heading,
+body:not(.clinical-auth-page) .resource-page-heading {
+    position: relative;
+    overflow: hidden;
+    padding: 26px 28px;
+    border: 1px solid var(--med-app-border);
+    border-radius: 8px;
+    background:
+        linear-gradient(90deg, rgba(255,255,255,.98), rgba(238,249,252,.95)),
+        #fff;
+    box-shadow: var(--med-app-shadow);
+}
+
+body.portal-page .page-heading::after,
+body.portal-page .portal-page-heading::after,
+body:not(.clinical-auth-page) .resource-page-heading::after {
+    position: absolute;
+    top: -52px;
+    right: -45px;
+    width: 150px;
+    height: 150px;
+    border: 28px solid rgba(0, 163, 200, .08);
+    border-radius: 50%;
+    content: "";
+}
+
+body:not(.clinical-auth-page) .content-body > *,
+body.portal-page .portal-content > * {
+    animation: medAppRise .62s var(--med-app-ease) both;
+}
+
+body:not(.clinical-auth-page) .content-body > *:nth-child(2),
+body.portal-page .portal-content > *:nth-child(2) { animation-delay: 70ms; }
+body:not(.clinical-auth-page) .content-body > *:nth-child(3),
+body.portal-page .portal-content > *:nth-child(3) { animation-delay: 130ms; }
+body:not(.clinical-auth-page) .content-body > *:nth-child(4),
+body.portal-page .portal-content > *:nth-child(4) { animation-delay: 190ms; }
+
+@keyframes medAppRise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 767px) {
+    body:not(.clinical-auth-page) .app-header,
+    body:not(.clinical-auth-page) .top-header,
+    body.portal-page .portal-topbar {
+        border-radius: 0 0 8px 8px !important;
+    }
+
+    body.portal-page .page-heading,
+    body.portal-page .portal-page-heading,
+    body:not(.clinical-auth-page) .resource-page-heading {
+        padding: 21px 18px;
+    }
+
+    body:not(.clinical-auth-page) .table-responsive,
+    body.portal-page .table-responsive {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body .role-aware-sidebar.app-sidebar {
+        width: min(310px, 86vw) !important;
+        box-shadow: 24px 0 60px rgba(0, 37, 51, .34) !important;
+        transition: transform .48s var(--med-app-ease), visibility 0s linear .48s !important;
+    }
+
+    body.sidebar-open .role-aware-sidebar.app-sidebar,
+    html.mobile-nav-open .role-aware-sidebar.app-sidebar {
+        transition-delay: 0s !important;
+    }
+
+    body .role-aware-sidebar .role-sidebar-nav a {
+        opacity: 0;
+        transform: translateX(-18px);
+    }
+
+    body.sidebar-open .role-aware-sidebar.sidebar-is-ready .role-sidebar-nav a,
+    html.mobile-nav-open .role-aware-sidebar.sidebar-is-ready .role-sidebar-nav a {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:not(.clinical-auth-page) .content-body > *,
+    body.portal-page .portal-content > * {
+        animation: none !important;
+    }
+}
+/* ============================================================
+   UNIVERSAL AUTHENTICATED TOPBAR — Premium SaaS Layout
+   Order: [Toggle] [Search] [Language] [DarkMode] [Notif] [Profile] [Logout]
+   ============================================================ */
+.authenticated-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 18px);
+  padding: 0 clamp(14px, 2vw, 32px);
+  min-height: 72px;
+  width: 100%;
+  color: var(--portal-ink, #0b2740);
+  background: rgba(247, 253, 255, 0.92);
+  border-top: 3px solid #0ea5c9 !important;
+  border-bottom: 1px solid rgba(184, 215, 228, 0.72);
+  box-shadow: 0 8px 24px rgba(31, 80, 104, 0.06);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+/* ── Sidebar toggle ──────────────────────────────────────── */
+.authenticated-topbar .mobile-nav-toggle,
+.authenticated-topbar .topbar-ctrl {
+  flex: 0 0 auto;
+  order: 1 !important;
+}
+
+/* ── Search bar: 40-45% of the header ────────────────────── */
+.authenticated-global-search,
+.portal-global-search {
+  position: relative !important;
+  flex: 1 1 0 !important;
+  max-width: 46% !important;
+  min-width: 160px !important;
+  margin: 0 !important;
+  order: 2 !important;
+}
+
+.authenticated-global-search .search,
+.portal-global-search .search {
+  width: 100% !important;
+  min-height: 48px !important;
+  padding-left: 44px !important;
+  padding-right: 48px !important;
+  border: 1px solid rgba(184, 215, 228, 0.9) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.035) !important;
+}
+
+.authenticated-global-search kbd,
+.portal-global-search kbd {
+  position: absolute !important;
+  top: 50% !important;
+  right: 12px !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+}
+
+/* ── Dark mode toggle: same height as other controls ─────── */
+.authenticated-topbar .theme-toggle,
+.authenticated-topbar .portal-theme-toggle {
+  flex: 0 0 auto !important;
+  order: 3 !important;
+}
+
+/* ── Language box: compact inside the topbar ─────────────── */
+.authenticated-topbar .app-language-box {
+  flex: 0 0 auto !important;
+  min-height: 42px !important;
+  padding: 5px 8px !important;
+  flex-basis: auto !important;
+  width: auto !important;
+  order: 4 !important;
+}
+
+/* ── Right group: notification + avatar + name/role + logout */
+.authenticated-profile,
+.topbar-right {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  order: 5 !important;
+}
+
+/* Notification bell */
+.authenticated-profile .notification-button {
+  text-decoration: none;
+}
+
+/* Avatar */
+.authenticated-topbar .topbar-avatar,
+.authenticated-topbar .avatar {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #1ca7db, #2563eb);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+  letter-spacing: 0;
+}
+
+/* Logout button */
+.authenticated-logout {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid rgba(184, 215, 228, 0.9);
+  border-radius: 13px;
+  color: var(--portal-ink, #0b2740);
+  text-decoration: none;
+  transition: transform .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.authenticated-logout:hover {
+  color: #dc3545;
+  border-color: rgba(220, 53, 69, .35);
+  transform: translateY(-2px);
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.authenticated-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 28px 24px 0;
+  padding: 20px 24px;
+  border-top: 1px solid var(--portal-line, #d9e7ef);
+  color: var(--portal-muted, #66778a);
+  font-size: .84rem;
+}
+
+/* ── Universal Dark Mode Overrides (All Admin & Dashboard Pages) ─ */
+html[data-clinical-theme="dark"],
+html[data-clinical-theme="dark"] body,
+html[data-clinical-theme="dark"] .app-wrapper,
+html[data-clinical-theme="dark"] #wrapper,
+html[data-clinical-theme="dark"] .main-content,
+html[data-clinical-theme="dark"] .authenticated-main-content,
+html[data-clinical-theme="dark"] .content-body,
+html[data-clinical-theme="dark"] .authenticated-content-body {
+  background-color: #070d17 !important;
+  color: #e2e8f0 !important;
+}
+
+/* 1. Sidebar Dark Theme Fix */
+html[data-clinical-theme="dark"] #sidebar,
+html[data-clinical-theme="dark"] .sidebar,
+html[data-clinical-theme="dark"] .app-sidebar,
+html[data-clinical-theme="dark"] .role-aware-sidebar {
+  background: #0b1424 !important;
+  border-right: 1px solid rgba(51, 65, 85, 0.6) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-clinical-theme="dark"] .sidebar-header,
+html[data-clinical-theme="dark"] .app-sidebar-brand,
+html[data-clinical-theme="dark"] .role-aware-sidebar-brand,
+html[data-clinical-theme="dark"] .sidebar-brand {
+  background: rgba(15, 23, 42, 0.6) !important;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6) !important;
+}
+
+html[data-clinical-theme="dark"] .sidebar-brand-name,
+html[data-clinical-theme="dark"] .sidebar-brand h3,
+html[data-clinical-theme="dark"] .sidebar h3,
+html[data-clinical-theme="dark"] .sidebar strong,
+html[data-clinical-theme="dark"] .role-aware-sidebar strong {
+  color: #f8fafc !important;
+}
+
+html[data-clinical-theme="dark"] .sidebar small,
+html[data-clinical-theme="dark"] .sidebar-brand small,
+html[data-clinical-theme="dark"] .role-aware-sidebar small {
+  color: #94a3b8 !important;
+}
+
+html[data-clinical-theme="dark"] .sidebar-workspace-info,
+html[data-clinical-theme="dark"] .signed-in-workspace {
+  background: rgba(15, 23, 42, 0.8) !important;
+  border: 1px solid rgba(51, 65, 85, 0.7) !important;
+  color: #cbd5e1 !important;
+}
+
+html[data-clinical-theme="dark"] .sidebar a,
+html[data-clinical-theme="dark"] #sidebar a,
+html[data-clinical-theme="dark"] .role-aware-sidebar a,
+html[data-clinical-theme="dark"] .sidebar .nav-link {
+  color: #cbd5e1 !important;
+}
+
+html[data-clinical-theme="dark"] .sidebar a i,
+html[data-clinical-theme="dark"] #sidebar a i,
+html[data-clinical-theme="dark"] .role-aware-sidebar a i {
+  color: #94a3b8 !important;
+}
+
+html[data-clinical-theme="dark"] .sidebar a:hover,
+html[data-clinical-theme="dark"] #sidebar a:hover,
+html[data-clinical-theme="dark"] .role-aware-sidebar a:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+html[data-clinical-theme="dark"] .sidebar a:hover i,
+html[data-clinical-theme="dark"] #sidebar a:hover i,
+html[data-clinical-theme="dark"] .role-aware-sidebar a:hover i {
+  color: #ffffff !important;
+}
+
+html[data-clinical-theme="dark"] .sidebar a.active,
+html[data-clinical-theme="dark"] #sidebar a.active,
+html[data-clinical-theme="dark"] .role-aware-sidebar a.active,
+html[data-clinical-theme="dark"] .sidebar .nav-link.active {
+  background: linear-gradient(135deg, #0ea5c9, #2563eb) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(14, 165, 201, 0.35) !important;
+}
+
+html[data-clinical-theme="dark"] .sidebar a.active i,
+html[data-clinical-theme="dark"] #sidebar a.active i,
+html[data-clinical-theme="dark"] .role-aware-sidebar a.active i {
+  color: #ffffff !important;
+}
+
+/* 2. Topbar Header Dark Styles */
+html[data-clinical-theme="dark"] .authenticated-topbar,
+html[data-clinical-theme="dark"] .portal-topbar {
+  background: rgba(11, 20, 36, 0.94) !important;
+  border-top: 3px solid #0ea5c9 !important;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.7) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-clinical-theme="dark"] .authenticated-topbar .search,
+html[data-clinical-theme="dark"] .portal-global-search .search {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+  color: #f8fafc !important;
+}
+
+html[data-clinical-theme="dark"] .authenticated-topbar .search::placeholder,
+html[data-clinical-theme="dark"] .portal-global-search .search::placeholder {
+  color: #64748b !important;
+}
+
+html[data-clinical-theme="dark"] .authenticated-topbar kbd,
+html[data-clinical-theme="dark"] .portal-global-search kbd {
+  background: rgba(30, 41, 59, 0.9) !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+  color: #94a3b8 !important;
+}
+
+html[data-clinical-theme="dark"] .app-language-box,
+html[data-clinical-theme="dark"] .theme-toggle,
+html[data-clinical-theme="dark"] .portal-theme-toggle {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+  color: #f8fafc !important;
+}
+
+html[data-clinical-theme="dark"] .app-language-select {
+  color: #e2e8f0 !important;
+  background-color: transparent !important;
+}
+
+html[data-clinical-theme="dark"] .app-language-select option {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+html[data-clinical-theme="dark"] .authenticated-topbar .profile-copy strong,
+html[data-clinical-theme="dark"] .portal-topbar .profile-copy strong {
+  color: #f8fafc !important;
+}
+
+html[data-clinical-theme="dark"] .authenticated-topbar .profile-copy small,
+html[data-clinical-theme="dark"] .portal-topbar .profile-copy small {
+  color: #94a3b8 !important;
+}
+
+html[data-clinical-theme="dark"] .authenticated-topbar .authenticated-logout {
+  border-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+html[data-clinical-theme="dark"] .authenticated-topbar .authenticated-logout:hover {
+  color: #f87171 !important;
+  border-color: rgba(248, 113, 113, .35) !important;
+}
+
+/* 3. Cards & Container Surfaces */
+html[data-clinical-theme="dark"] .card,
+html[data-clinical-theme="dark"] .card-header,
+html[data-clinical-theme="dark"] .card-body,
+html[data-clinical-theme="dark"] .card-footer,
+html[data-clinical-theme="dark"] .modal-content,
+html[data-clinical-theme="dark"] .dropdown-menu {
+  background-color: #0f172a !important;
+  border-color: rgba(51, 65, 85, 0.7) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-clinical-theme="dark"] .card-header {
+  border-bottom-color: rgba(51, 65, 85, 0.7) !important;
+}
+
+html[data-clinical-theme="dark"] .card h1,
+html[data-clinical-theme="dark"] .card h2,
+html[data-clinical-theme="dark"] .card h3,
+html[data-clinical-theme="dark"] .card h4,
+html[data-clinical-theme="dark"] .card h5,
+html[data-clinical-theme="dark"] .card h6,
+html[data-clinical-theme="dark"] .card-title,
+html[data-clinical-theme="dark"] .text-dark,
+html[data-clinical-theme="dark"] h1,
+html[data-clinical-theme="dark"] h2,
+html[data-clinical-theme="dark"] h3,
+html[data-clinical-theme="dark"] h4,
+html[data-clinical-theme="dark"] h5,
+html[data-clinical-theme="dark"] h6 {
+  color: #f8fafc !important;
+}
+
+html[data-clinical-theme="dark"] p,
+html[data-clinical-theme="dark"] .text-muted,
+html[data-clinical-theme="dark"] .text-secondary,
+html[data-clinical-theme="dark"] small.text-muted {
+  color: #94a3b8 !important;
+}
+
+/* 4. Tables & Data Grids */
+html[data-clinical-theme="dark"] table,
+html[data-clinical-theme="dark"] .table,
+html[data-clinical-theme="dark"] .table-responsive {
+  color: #e2e8f0 !important;
+  background: transparent !important;
+}
+
+html[data-clinical-theme="dark"] .table th,
+html[data-clinical-theme="dark"] table th,
+html[data-clinical-theme="dark"] .table thead th {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: rgba(51, 65, 85, 0.7) !important;
+}
+
+html[data-clinical-theme="dark"] .table td,
+html[data-clinical-theme="dark"] table td,
+html[data-clinical-theme="dark"] .table tbody tr {
+  background-color: #0f172a !important;
+  color: #cbd5e1 !important;
+  border-color: rgba(51, 65, 85, 0.5) !important;
+}
+
+html[data-clinical-theme="dark"] .table tbody tr:hover,
+html[data-clinical-theme="dark"] .table-hover tbody tr:hover {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+}
+
+html[data-clinical-theme="dark"] .table strong,
+html[data-clinical-theme="dark"] .table b {
+  color: #f8fafc !important;
+}
+
+/* 5. Buttons & Interactive Controls */
+html[data-clinical-theme="dark"] .btn-outline-custom,
+html[data-clinical-theme="dark"] .btn-outline-secondary,
+html[data-clinical-theme="dark"] .btn-light,
+html[data-clinical-theme="dark"] .btn-outline-primary {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #38bdf8 !important;
+}
+
+html[data-clinical-theme="dark"] .btn-outline-custom:hover,
+html[data-clinical-theme="dark"] .btn-outline-secondary:hover,
+html[data-clinical-theme="dark"] .btn-light:hover {
+  background: #334155 !important;
+  color: #ffffff !important;
+}
+
+/* 6. Footer Dark Theme Fix */
+html[data-clinical-theme="dark"] .authenticated-footer,
+html[data-clinical-theme="dark"] .app-footer,
+html[data-clinical-theme="dark"] footer {
+  background: #0b1424 !important;
+  border-top: 1px solid rgba(51, 65, 85, 0.6) !important;
+  color: #94a3b8 !important;
+}
+
+html[data-clinical-theme="dark"] .authenticated-footer-meta,
+html[data-clinical-theme="dark"] .authenticated-footer span {
+  color: #64748b !important;
+}
+
+/* 7. Form Inputs & Selects */
+html[data-clinical-theme="dark"] .form-control,
+html[data-clinical-theme="dark"] .form-select {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html[data-clinical-theme="dark"] .form-control:focus,
+html[data-clinical-theme="dark"] .form-select:focus {
+  border-color: #0ea5c9 !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 201, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 991.98px) {
+  .authenticated-global-search {
+    max-width: 55%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .authenticated-topbar {
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .authenticated-global-search {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .authenticated-topbar .profile-copy,
+  .authenticated-global-search kbd {
+    display: none;
+  }
+
+  .authenticated-profile {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .authenticated-topbar .app-language-box {
+    order: 4;
+    flex: 0 1 auto !important;
+  }
+
+  .authenticated-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-inline: 16px;
+    padding-inline: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Keep buttons/avatars visible on very small screens while collapsing the text */
+  .authenticated-topbar .profile-copy {
+    display: none;
+  }
+}
