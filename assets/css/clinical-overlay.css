@@ -1,0 +1,1137 @@
+/*
+ * SwasthyaSetu clinical visual overlay.
+ * This file intentionally extends existing screens without replacing their layouts.
+ */
+
+:root {
+    --clinical-navy: #0f172a;
+    --clinical-navy-soft: #16233a;
+    --clinical-teal: #0ea5c9;
+    --clinical-blue: #1ca7db;
+    --clinical-mint: #cfe8e4;
+    --clinical-sky: #eaf6fb;
+    --clinical-coral: #f4a896;
+    --clinical-yellow: #fceb80;
+    --clinical-surface: #ffffff;
+    --clinical-text: #0f172a;
+    --clinical-muted: #6b7a8f;
+    --clinical-border: #d8e7ef;
+    --clinical-shadow: 0 18px 50px rgba(15, 23, 42, 0.09);
+    --clinical-radius: 22px;
+    --clinical-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.clinical-theme-shell {
+    color: var(--clinical-text);
+    background:
+        radial-gradient(circle at 92% 8%, rgba(14, 165, 201, 0.14), transparent 29rem),
+        radial-gradient(circle at 38% 94%, rgba(93, 202, 165, 0.16), transparent 30rem),
+        var(--clinical-sky);
+}
+
+body.clinical-theme-shell h1,
+body.clinical-theme-shell h2,
+body.clinical-theme-shell h3,
+body.clinical-theme-shell h4,
+body.clinical-theme-shell h5,
+body.clinical-theme-shell h6 {
+    color: var(--clinical-text);
+}
+
+body.clinical-theme-shell .card {
+    border: 1px solid rgba(216, 231, 239, 0.9) !important;
+    border-radius: var(--clinical-radius) !important;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(247, 252, 255, 0.96)) !important;
+    box-shadow: var(--clinical-shadow) !important;
+    transition:
+        transform 0.38s var(--clinical-ease),
+        box-shadow 0.38s var(--clinical-ease),
+        border-color 0.38s ease !important;
+}
+
+body.clinical-theme-shell .card:hover {
+    border-color: rgba(14, 165, 201, 0.34) !important;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14) !important;
+    transform: translateY(-5px);
+}
+
+body.clinical-theme-shell .btn {
+    border-radius: 999px !important;
+    transition:
+        transform 0.24s var(--clinical-ease),
+        box-shadow 0.24s ease,
+        background-color 0.24s ease !important;
+}
+
+body.clinical-theme-shell .btn:hover {
+    transform: translateY(-2px);
+}
+
+body.clinical-theme-shell .btn:active {
+    transform: scale(0.975);
+}
+
+body.clinical-theme-shell .btn-primary,
+body.clinical-theme-shell .btn-submit {
+    border-color: transparent !important;
+    color: #fff !important;
+    background: linear-gradient(135deg, var(--clinical-teal), #2563eb) !important;
+    box-shadow: 0 12px 28px rgba(14, 165, 201, 0.28);
+}
+
+body.clinical-theme-shell .btn-primary:hover,
+body.clinical-theme-shell .btn-submit:hover {
+    background: linear-gradient(135deg, #0891b2, #1d4ed8) !important;
+    box-shadow: 0 16px 34px rgba(14, 165, 201, 0.36);
+}
+
+body.clinical-theme-shell .form-control,
+body.clinical-theme-shell .form-select,
+body.clinical-theme-shell .form-input {
+    border-color: var(--clinical-border) !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease !important;
+}
+
+body.clinical-theme-shell .form-control:focus,
+body.clinical-theme-shell .form-select:focus,
+body.clinical-theme-shell .form-input:focus {
+    border-color: var(--clinical-teal) !important;
+    box-shadow: 0 0 0 4px rgba(14, 165, 201, 0.13) !important;
+    transform: translateY(-1px);
+}
+
+/* Role dashboards */
+body.clinical-dashboard-page .app-sidebar,
+body.clinical-dashboard-page #sidebar {
+    overflow: hidden;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e7f8ff;
+    background:
+        radial-gradient(circle at 30% 2%, rgba(14, 165, 201, 0.23), transparent 13rem),
+        linear-gradient(180deg, #0b2545 0%, #0f172a 52%, #111c30 100%) !important;
+    box-shadow: 20px 0 55px rgba(15, 23, 42, 0.12);
+}
+
+body.clinical-dashboard-page .app-sidebar::before,
+body.clinical-dashboard-page #sidebar::before {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    opacity: 0.45;
+    background-image:
+        radial-gradient(circle at 18% 17%, rgba(255, 255, 255, 0.13) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 61%, rgba(255, 255, 255, 0.1) 0 1px, transparent 2px);
+    background-size: 31px 31px, 43px 43px;
+}
+
+body.clinical-dashboard-page .app-sidebar > *,
+body.clinical-dashboard-page #sidebar > * {
+    position: relative;
+    z-index: 1;
+}
+
+body.clinical-dashboard-page .sidebar-logo img {
+    width: 70px !important;
+    height: 70px !important;
+    border: 3px solid rgba(255, 255, 255, 0.65);
+    border-radius: 22px;
+    object-fit: cover;
+    box-shadow: 0 13px 30px rgba(0, 0, 0, 0.28);
+    transform: perspective(300px) rotateY(-6deg);
+}
+
+body.clinical-dashboard-page #sidebar .logo-text-premium {
+    color: #f2fbff !important;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.28);
+}
+
+body.clinical-dashboard-page .menu-item,
+body.clinical-dashboard-page #sidebar .nav-link {
+    position: relative;
+    overflow: hidden;
+    margin: 4px 12px;
+    border-radius: 13px !important;
+    color: #bdd0e3 !important;
+}
+
+body.clinical-dashboard-page .menu-item::after,
+body.clinical-dashboard-page #sidebar .nav-link::after {
+    position: absolute;
+    inset: 0 auto 0 -30%;
+    width: 24%;
+    content: "";
+    transform: skewX(-16deg);
+    transition: left 0.65s ease;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+}
+
+body.clinical-dashboard-page .menu-item:hover::after,
+body.clinical-dashboard-page #sidebar .nav-link:hover::after {
+    left: 115%;
+}
+
+body.clinical-dashboard-page .menu-item:hover,
+body.clinical-dashboard-page .menu-item.active,
+body.clinical-dashboard-page #sidebar .nav-link:hover,
+body.clinical-dashboard-page #sidebar .nav-link.active {
+    color: #fff !important;
+    background: linear-gradient(100deg, rgba(14, 165, 201, 0.32), rgba(37, 99, 235, 0.22)) !important;
+    box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.17);
+}
+
+body.clinical-dashboard-page .menu-item i,
+body.clinical-dashboard-page #sidebar .nav-link i {
+    color: #67e8f9 !important;
+    filter: drop-shadow(0 3px 8px rgba(34, 211, 238, 0.26));
+    transition: transform 0.32s var(--clinical-ease) !important;
+}
+
+body.clinical-dashboard-page .menu-item:hover i,
+body.clinical-dashboard-page #sidebar .nav-link:hover i {
+    transform: translateY(-2px) scale(1.15) rotate(-5deg);
+}
+
+body.clinical-dashboard-page .app-header,
+body.clinical-dashboard-page .top-header {
+    border: 1px solid rgba(216, 231, 239, 0.84) !important;
+    color: var(--clinical-text) !important;
+    background: rgba(255, 255, 255, 0.86) !important;
+    box-shadow: 0 14px 42px rgba(15, 23, 42, 0.07) !important;
+    backdrop-filter: blur(22px) saturate(1.35);
+    -webkit-backdrop-filter: blur(22px) saturate(1.35);
+}
+
+body.clinical-dashboard-page .app-header {
+    top: 14px !important;
+    right: 18px !important;
+    left: calc(var(--sidebar-width) + 18px) !important;
+    border-radius: 20px;
+}
+
+body.clinical-dashboard-page .app-header .btn-light {
+    color: var(--clinical-text) !important;
+    background: rgba(234, 246, 251, 0.92) !important;
+}
+
+body.clinical-dashboard-page .app-header .btn-light:hover {
+    color: #087da2 !important;
+    background: #dff3fa !important;
+}
+
+body.clinical-dashboard-page .app-header .form-control {
+    border-color: var(--clinical-border) !important;
+    color: var(--clinical-text) !important;
+    background: rgba(245, 251, 253, 0.95) !important;
+}
+
+body.clinical-dashboard-page .app-header .form-control::placeholder {
+    color: var(--clinical-muted) !important;
+}
+
+body.clinical-dashboard-page .app-header .search-box-wrapper i {
+    color: var(--clinical-teal) !important;
+}
+
+body.clinical-dashboard-page.sidebar-collapsed .app-header {
+    left: calc(var(--sidebar-collapsed-width) + 18px) !important;
+}
+
+body.clinical-dashboard-page .content-body,
+body.clinical-dashboard-page #content-wrapper {
+    background:
+        radial-gradient(circle at 90% 8%, rgba(14, 165, 201, 0.12), transparent 25rem),
+        linear-gradient(155deg, #eaf6fb, #f5fbfd 45%, #eaf6fb) !important;
+}
+
+body.clinical-dashboard-page .content-body {
+    padding-top: 108px !important;
+}
+
+body.clinical-dashboard-page .content-body {
+    color: var(--clinical-text);
+}
+
+body.clinical-dashboard-page .content-body > * {
+    animation: clinical-content-enter 0.58s var(--clinical-ease) both;
+}
+
+body.clinical-dashboard-page .content-body > *:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+body.clinical-dashboard-page .content-body > *:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+body.clinical-dashboard-page .content-body h1,
+body.clinical-dashboard-page .content-body h2,
+body.clinical-dashboard-page .content-body h3,
+body.clinical-dashboard-page .content-body h4,
+body.clinical-dashboard-page .content-body h5,
+body.clinical-dashboard-page .content-body h6 {
+    color: var(--clinical-text);
+    letter-spacing: -0.025em;
+}
+
+body.clinical-dashboard-page .resource-page-heading,
+body.clinical-dashboard-page .camp-page-heading,
+body.clinical-dashboard-page .content-body > .d-flex:first-child {
+    align-items: center;
+    padding: 20px 22px;
+    border: 1px solid rgba(216, 231, 239, 0.86);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 16px 44px rgba(15, 23, 42, 0.07);
+    backdrop-filter: blur(18px);
+}
+
+body.clinical-dashboard-page .table-responsive {
+    border-radius: 0 0 20px 20px;
+}
+
+body.clinical-dashboard-page .table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(234, 246, 251, 0.76);
+    color: var(--clinical-text);
+}
+
+body.clinical-dashboard-page .table > :not(caption) > * > * {
+    padding: 0.9rem 1rem;
+    border-bottom-color: rgba(216, 231, 239, 0.82);
+}
+
+body.clinical-dashboard-page .table thead th,
+body.clinical-dashboard-page .table-light th {
+    border-bottom: 1px solid var(--clinical-border);
+    color: #52657b;
+    background: linear-gradient(180deg, #f4fbfd, #eaf6fb) !important;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+body.clinical-dashboard-page .table tbody tr {
+    transition: background-color 0.24s ease, transform 0.24s var(--clinical-ease);
+}
+
+body.clinical-dashboard-page .table tbody tr:hover {
+    background: rgba(234, 246, 251, 0.7);
+}
+
+body.clinical-dashboard-page .badge {
+    padding: 0.48em 0.72em;
+    border-radius: 999px;
+    font-weight: 750;
+}
+
+body.clinical-dashboard-page .modal-content {
+    overflow: hidden;
+    border: 1px solid rgba(216, 231, 239, 0.92) !important;
+    border-radius: 24px !important;
+    background: linear-gradient(145deg, #fff, #f6fbfd);
+    box-shadow: 0 30px 85px rgba(15, 23, 42, 0.22) !important;
+}
+
+body.clinical-dashboard-page .modal-header,
+body.clinical-dashboard-page .modal-footer {
+    border-color: var(--clinical-border);
+    background: rgba(234, 246, 251, 0.64);
+}
+
+body.clinical-dashboard-page .alert {
+    border-radius: 16px;
+}
+
+body.clinical-dashboard-page .form-label {
+    color: #344b63;
+    font-size: 0.78rem;
+    font-weight: 750;
+}
+
+body.clinical-dashboard-page .dropdown-menu {
+    border: 1px solid var(--clinical-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14) !important;
+}
+
+@keyframes clinical-content-enter {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body.clinical-dashboard-page .stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+body.clinical-dashboard-page .stat-card::after {
+    position: absolute;
+    right: -38px;
+    bottom: -48px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    content: "";
+    background: linear-gradient(135deg, rgba(14, 165, 201, 0.16), rgba(37, 99, 235, 0.05));
+    transition: transform 0.45s var(--clinical-ease);
+}
+
+body.clinical-dashboard-page .stat-card:hover::after {
+    transform: scale(1.45);
+}
+
+body.clinical-dashboard-page .app-footer {
+    border-top: 1px solid var(--clinical-border) !important;
+    color: var(--clinical-muted);
+    background: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Authentication */
+body.clinical-auth-page {
+    display: grid !important;
+    grid-template-columns: minmax(360px, 1.15fr) minmax(390px, 0.85fr);
+    gap: clamp(28px, 5vw, 76px);
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+    padding: clamp(86px, 8vw, 112px) clamp(22px, 4vw, 64px) clamp(30px, 4vw, 64px) !important;
+    background:
+        linear-gradient(90deg, rgba(255,255,255,.97) 0 48%, rgba(233,248,252,.92) 72%),
+        radial-gradient(circle at 90% 18%, rgba(0, 163, 200, .24), transparent 28rem),
+        #eff9fc !important;
+}
+
+body.clinical-auth-page .bg-shape {
+    opacity: 0.35;
+}
+
+body.clinical-auth-page .auth-showcase {
+    position: relative;
+    z-index: 1;
+    max-width: 690px;
+    padding: clamp(38px, 5vw, 68px);
+    color: #e8f6ff;
+    border-radius: 8px;
+    background:
+        radial-gradient(circle at 90% 12%, rgba(111, 225, 238, .25), transparent 18rem),
+        linear-gradient(145deg, #004861, #007b95);
+    box-shadow: 0 28px 70px rgba(0, 72, 97, .22);
+    animation: clinical-auth-enter 0.85s var(--clinical-ease) both;
+}
+
+body.clinical-auth-page .auth-showcase::before {
+    position: absolute;
+    z-index: -1;
+    inset: 14px -14px -14px 14px;
+    border: 1px solid rgba(0, 163, 200, .2);
+    border-radius: 8px;
+    content: "";
+    background: rgba(0, 163, 200, .08);
+}
+
+body.clinical-auth-page .auth-showcase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 13px;
+    border: 1px solid rgba(103, 232, 249, 0.25);
+    border-radius: 999px;
+    color: #a5f3fc;
+    background: rgba(14, 165, 201, 0.11);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+body.clinical-auth-page .auth-showcase h2 {
+    max-width: 650px;
+    margin: 22px 0 16px;
+    color: #fff !important;
+    font-family: Inter, sans-serif;
+    font-size: clamp(2.25rem, 4.4vw, 4.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+}
+
+body.clinical-auth-page .auth-showcase p {
+    max-width: 590px;
+    color: #b9cce0;
+    font-size: 1.03rem;
+    line-height: 1.75;
+}
+
+body.clinical-auth-page .auth-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+}
+
+body.clinical-auth-page .auth-feature {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid rgba(125, 211, 252, 0.15);
+    border-radius: 6px;
+    color: #d9effc;
+    background: rgba(255, 255, 255, 0.055);
+    transition:
+        transform 0.35s var(--clinical-ease),
+        background 0.35s ease;
+}
+
+body.clinical-auth-page .auth-feature:hover {
+    transform: translateY(-6px);
+    background: rgba(14, 165, 201, 0.13);
+}
+
+body.clinical-auth-page .auth-feature i {
+    display: block;
+    margin-bottom: 12px;
+    color: #67e8f9;
+    font-size: 1.35rem;
+}
+
+body.clinical-auth-page .auth-feature strong,
+body.clinical-auth-page .auth-feature small {
+    display: block;
+}
+
+body.clinical-auth-page .auth-feature small {
+    margin-top: 5px;
+    overflow: hidden;
+    color: #91a9bf;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.clinical-auth-page .auth-container {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 500px);
+    max-width: none;
+    margin-left: auto;
+    opacity: 1;
+    transform: none;
+    border: 1px solid #d7eaf0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 25px 70px rgba(0, 72, 97, .16);
+    backdrop-filter: blur(24px) saturate(1.3);
+    animation: clinical-auth-form-enter 0.72s var(--clinical-ease) both;
+}
+
+body.clinical-auth-page .auth-container::before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100%;
+    height: 4px;
+    border-radius: 99px;
+    content: "";
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #004861, #00a3c8, #00a8a8);
+    box-shadow: none;
+}
+
+body.clinical-auth-page .auth-logo {
+    width: 86px;
+    height: 86px;
+    border: 1px solid rgba(0, 163, 200, .2);
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+    transform: perspective(360px) rotateY(-8deg) rotateX(3deg);
+    animation: clinical-logo-float 5.5s ease-in-out infinite;
+}
+
+body.clinical-auth-page .form-input-group i {
+    color: var(--clinical-teal);
+}
+
+body.clinical-auth-page .forgot-link {
+    color: #087da2 !important;
+}
+
+body.clinical-auth-page .auth-header {
+    margin-bottom: 25px;
+}
+
+body.clinical-auth-page .auth-header h1 {
+    color: #004861;
+    font-size: 27px;
+    letter-spacing: -.025em;
+}
+
+body.clinical-auth-page .form-input {
+    min-height: 50px;
+    border-radius: 5px !important;
+}
+
+body.clinical-auth-page .btn-submit {
+    min-height: 50px;
+    border-radius: 5px !important;
+    background: linear-gradient(135deg, #00a3c8, #087bb5) !important;
+}
+
+body.clinical-auth-register .auth-container {
+    width: min(100%, 620px);
+}
+
+.auth-home-link {
+    position: fixed;
+    z-index: 1201;
+    top: 24px;
+    left: clamp(20px, 4vw, 64px);
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border: 1px solid #cde5ec;
+    border-radius: 5px;
+    color: #004861;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 8px 22px rgba(0,72,97,.08);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform .25s var(--clinical-ease), color .25s ease, background .25s ease;
+}
+
+.auth-home-link:hover {
+    color: #fff;
+    background: #004861;
+    transform: translateX(-3px);
+}
+
+/* Shared controls and motion */
+.clinical-theme-toggle {
+    display: inline-flex;
+    z-index: 1200;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 5px 11px 5px 6px;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    color: #1e3a8a;
+    background: linear-gradient(135deg, #fff, #eff6ff);
+    box-shadow: 0 7px 18px rgba(30, 58, 138, 0.09);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.35s ease,
+        color 0.35s ease;
+}
+
+.clinical-theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 24px rgba(30, 58, 138, 0.17);
+}
+
+.clinical-theme-toggle .theme-icon {
+    position: relative;
+    display: grid;
+    width: 27px;
+    height: 27px;
+    overflow: hidden;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(135deg, #312e81, #2563eb);
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.21);
+}
+
+.clinical-theme-toggle .theme-icon::after {
+    position: absolute;
+    top: 2px;
+    right: -2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fef3c7;
+    box-shadow: -11px 9px 0 -3px #fde68a;
+    content: "";
+    animation: shared-theme-orbit 3s linear infinite;
+}
+
+.clinical-theme-toggle .theme-icon i {
+    position: relative;
+    z-index: 1;
+    min-width: 0 !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    animation: none !important;
+}
+
+body.clinical-auth-page > .clinical-theme-toggle {
+    position: fixed;
+    top: 22px;
+    right: 24px;
+}
+
+.clinical-reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+    transition:
+        opacity 0.7s var(--clinical-ease),
+        transform 0.7s var(--clinical-ease);
+    transition-delay: var(--clinical-delay, 0ms);
+}
+
+.clinical-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes clinical-auth-enter {
+    from {
+        opacity: 0;
+        transform: translateX(-28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes clinical-auth-form-enter {
+    from {
+        opacity: 0;
+        transform: translateX(24px) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+@keyframes clinical-logo-float {
+    0%,
+    100% {
+        transform: perspective(360px) rotateY(-8deg) rotateX(3deg) translateY(0);
+    }
+    50% {
+        transform: perspective(360px) rotateY(7deg) rotateX(-2deg) translateY(-8px);
+    }
+}
+
+/* Dark mode for current project pages */
+html[data-app-theme="dark"] body.clinical-theme-shell {
+    --clinical-surface: #101c2d;
+    --clinical-text: #e8f2fa;
+    --clinical-muted: #9bb0c3;
+    --clinical-border: #263b50;
+    background:
+        radial-gradient(circle at 90% 8%, rgba(14, 165, 201, 0.13), transparent 25rem),
+        #07111f !important;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell .card,
+html[data-app-theme="dark"] body.clinical-theme-shell .app-header,
+html[data-app-theme="dark"] body.clinical-theme-shell .top-header {
+    border-color: #263b50 !important;
+    color: #e8f2fa !important;
+    background: linear-gradient(145deg, rgba(16, 28, 45, 0.98), rgba(10, 22, 37, 0.98)) !important;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell h1,
+html[data-app-theme="dark"] body.clinical-theme-shell h2,
+html[data-app-theme="dark"] body.clinical-theme-shell h3,
+html[data-app-theme="dark"] body.clinical-theme-shell h4,
+html[data-app-theme="dark"] body.clinical-theme-shell h5,
+html[data-app-theme="dark"] body.clinical-theme-shell h6,
+html[data-app-theme="dark"] body.clinical-theme-shell .text-dark {
+    color: #eef8ff !important;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell .text-muted,
+html[data-app-theme="dark"] body.clinical-theme-shell .form-label {
+    color: #9bb0c3 !important;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell .form-control,
+html[data-app-theme="dark"] body.clinical-theme-shell .form-select,
+html[data-app-theme="dark"] body.clinical-theme-shell .form-input {
+    border-color: #2a4056 !important;
+    color: #e8f2fa !important;
+    background: #0c192a !important;
+}
+
+html[data-app-theme="dark"] body.clinical-auth-page .auth-container {
+    border-color: #2a4056;
+    color: #e8f2fa;
+    background: rgba(10, 24, 41, 0.94);
+}
+
+html[data-app-theme="dark"] body.clinical-auth-page .auth-header p,
+html[data-app-theme="dark"] body.clinical-auth-page .remember-me {
+    color: #9bb0c3;
+}
+
+html[data-app-theme="dark"] body.clinical-dashboard-page .content-body,
+html[data-app-theme="dark"] body.clinical-dashboard-page #content-wrapper {
+    background:
+        radial-gradient(circle at 90% 8%, rgba(14, 165, 201, 0.11), transparent 25rem),
+        #07111f !important;
+}
+
+html[data-app-theme="dark"] .clinical-theme-toggle {
+    border-color: #334155;
+    color: #f8fafc;
+    background: linear-gradient(135deg, #172033, #0f1a2b);
+    box-shadow: 0 8px 20px rgba(2, 6, 23, 0.4);
+}
+
+html[data-app-theme="dark"] .clinical-theme-toggle .theme-icon {
+    color: #422006;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.33);
+}
+
+html[data-app-theme="dark"] .clinical-theme-toggle .theme-icon::after {
+    background: #fff7d6;
+    box-shadow: -11px 9px 0 -3px #fff;
+    animation: shared-theme-sun 2.8s ease-in-out infinite;
+}
+
+@keyframes shared-theme-orbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes shared-theme-sun {
+    50% {
+        transform: scale(1.24);
+        box-shadow: -11px 9px 0 -3px #fff, 0 0 10px #fff7c2;
+    }
+}
+
+@media (max-width: 1199px) {
+    body.clinical-auth-page {
+        display: flex !important;
+        justify-content: center;
+        padding: 86px 20px 30px !important;
+    }
+
+    body.clinical-auth-page .auth-showcase {
+        display: none;
+    }
+
+    body.clinical-auth-page .auth-container {
+        margin: auto;
+    }
+
+    .auth-home-link {
+        left: 20px;
+    }
+
+    body.clinical-dashboard-page .app-header {
+        left: 18px !important;
+    }
+}
+
+@media (max-width: 575px) {
+    body.clinical-auth-page {
+        padding-inline: 14px !important;
+    }
+
+    body.clinical-auth-page .auth-container {
+        padding: 28px 20px;
+        border-radius: 8px;
+    }
+
+    .auth-home-link {
+        top: 18px;
+        left: 14px;
+        width: 42px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .auth-home-link span {
+        display: none;
+    }
+
+    .clinical-theme-toggle .theme-label {
+        display: none;
+    }
+
+    .clinical-theme-toggle {
+        padding-right: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clinical-reveal,
+    body.clinical-auth-page .auth-showcase,
+    body.clinical-auth-page .auth-logo {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .clinical-theme-toggle .theme-icon::after {
+        animation: none !important;
+    }
+}
+/* Shared role sidebar: keep legacy admin shells visually aligned with every dashboard. */
+#sidebar.role-aware-sidebar {
+    width: var(--sidebar-width) !important;
+    flex: 0 0 var(--sidebar-width) !important;
+    background:
+        radial-gradient(circle at 20% 8%, rgba(28, 167, 219, 0.28), transparent 15rem),
+        linear-gradient(180deg, #0b2545 0%, #0f172a 52%, #17162d 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    position: fixed !important;
+    inset: 0 auto 0 0;
+}
+
+body.sidebar-collapsed #sidebar.role-aware-sidebar {
+    width: var(--sidebar-collapsed-width) !important;
+    flex: 0 0 var(--sidebar-collapsed-width) !important;
+}
+
+#wrapper > #content-wrapper {
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
+}
+
+/* Legacy management pages already offset #content-wrapper for the fixed
+   sidebar. Their nested content must not apply the app-shell offset again. */
+#wrapper > #content-wrapper > .main-content {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0 !important;
+}
+
+body.sidebar-collapsed #wrapper > #content-wrapper {
+    width: calc(100% - var(--sidebar-collapsed-width));
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+@media (max-width: 991.98px) {
+    #sidebar.role-aware-sidebar {
+        left: 0;
+        width: min(310px, 86vw) !important;
+        transform: translateX(-105%);
+    }
+
+    body.sidebar-open #sidebar.role-aware-sidebar {
+        transform: translateX(0);
+    }
+
+    #wrapper > #content-wrapper {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* Contrast contract: light surfaces use dark copy; dark surfaces use light copy. */
+html:not([data-app-theme="dark"]) body.clinical-theme-shell :where(
+    .card,
+    .modal-content,
+    .dropdown-menu,
+    .content-body,
+    #content-wrapper,
+    .app-header,
+    .top-header,
+    .resource-page-heading,
+    .camp-page-heading
+) {
+    color: #0f172a;
+}
+
+html:not([data-app-theme="dark"]) body.clinical-theme-shell :where(
+    .card,
+    .modal-content,
+    .dropdown-menu,
+    .content-body,
+    #content-wrapper,
+    .app-header,
+    .top-header,
+    .resource-page-heading,
+    .camp-page-heading
+) :where(h1, h2, h3, h4, h5, h6, strong, .text-dark) {
+    color: #0f172a !important;
+}
+
+html:not([data-app-theme="dark"]) body.clinical-theme-shell :where(
+    .card,
+    .modal-content,
+    .dropdown-menu,
+    .content-body,
+    #content-wrapper,
+    .app-header,
+    .top-header,
+    .resource-page-heading,
+    .camp-page-heading
+) :where(p, small, .text-muted, .breadcrumb, .section-note) {
+    color: #607188 !important;
+}
+
+html:not([data-app-theme="dark"]) body.clinical-theme-shell .app-header .text-muted,
+html:not([data-app-theme="dark"]) body.clinical-theme-shell .app-header h6,
+html:not([data-app-theme="dark"]) body.clinical-theme-shell .top-header .text-muted {
+    color: #52657b !important;
+}
+
+html:not([data-app-theme="dark"]) body.clinical-theme-shell .table td {
+    color: #24364b;
+}
+
+html:not([data-app-theme="dark"]) body.clinical-theme-shell :where(.bg-white, .bg-light) :where(.text-white, .text-light) {
+    color: #0f172a !important;
+}
+
+html:not([data-app-theme="dark"]) body.clinical-theme-shell .form-control::placeholder,
+html:not([data-app-theme="dark"]) body.clinical-theme-shell .form-input::placeholder {
+    color: #7b8ba0;
+    opacity: 1;
+}
+
+body.clinical-theme-shell :where(
+    .app-sidebar,
+    .role-aware-sidebar,
+    .portal-sidebar,
+    .bg-dark,
+    .bg-primary,
+    .bg-secondary,
+    .bg-success,
+    .bg-danger
+) {
+    color: #f4fbff;
+}
+
+body.clinical-theme-shell :where(
+    .app-sidebar,
+    .role-aware-sidebar,
+    .portal-sidebar,
+    .bg-dark,
+    .bg-primary,
+    .bg-secondary,
+    .bg-success,
+    .bg-danger
+) :where(h1, h2, h3, h4, h5, h6, strong) {
+    color: #fff !important;
+}
+
+body.clinical-theme-shell :where(
+    .app-sidebar,
+    .role-aware-sidebar,
+    .portal-sidebar,
+    .bg-dark,
+    .bg-primary,
+    .bg-secondary,
+    .bg-success,
+    .bg-danger
+) :where(.text-dark, .text-body) {
+    color: #fff !important;
+}
+
+body.clinical-theme-shell :where(
+    .app-sidebar,
+    .role-aware-sidebar,
+    .portal-sidebar,
+    .bg-dark,
+    .bg-primary,
+    .bg-secondary,
+    .bg-success,
+    .bg-danger
+) :where(p, small, .text-muted) {
+    color: rgba(226, 241, 252, 0.76) !important;
+}
+
+body.clinical-theme-shell :where(.btn-primary, .btn-success, .btn-danger, .btn-dark) {
+    color: #fff !important;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell :where(
+    .resource-page-heading,
+    .camp-page-heading,
+    .content-body > .d-flex:first-child,
+    .modal-content,
+    .modal-header,
+    .modal-footer,
+    .dropdown-menu,
+    .list-group-item
+) {
+    border-color: #2a4056 !important;
+    color: #e8f2fa !important;
+    background: linear-gradient(145deg, #101c2d, #0b1727) !important;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell :where(
+    .card,
+    .modal-content,
+    .dropdown-menu,
+    .content-body,
+    #content-wrapper,
+    .app-header,
+    .top-header,
+    .resource-page-heading,
+    .camp-page-heading
+) :where(p, small, .text-muted, .breadcrumb, .section-note) {
+    color: #9fb4c7 !important;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell .table {
+    --bs-table-color: #dceaf5;
+    --bs-table-bg: transparent;
+    --bs-table-hover-color: #fff;
+    --bs-table-hover-bg: rgba(28, 167, 219, 0.1);
+    color: #dceaf5;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell .table td {
+    border-bottom-color: #263b50;
+    color: #dceaf5;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell .table thead th,
+html[data-app-theme="dark"] body.clinical-theme-shell .table-light th {
+    border-color: #2a4056;
+    color: #b9cede;
+    background: #122238 !important;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell .form-control::placeholder,
+html[data-app-theme="dark"] body.clinical-theme-shell .form-input::placeholder {
+    color: #7890a6;
+    opacity: 1;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell :where(
+    .input-group-text,
+    .list-group-item,
+    .dropdown-item,
+    .btn-light
+) {
+    border-color: #2a4056 !important;
+    color: #dceaf5 !important;
+    background: #122238 !important;
+}
+
+html[data-app-theme="dark"] body.clinical-theme-shell .dropdown-item:hover,
+html[data-app-theme="dark"] body.clinical-theme-shell .list-group-item:hover {
+    color: #fff !important;
+    background: #18304b !important;
+}
