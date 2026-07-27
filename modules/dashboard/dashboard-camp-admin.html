@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camp Admin Dashboard - Healthcare & Medical Camp Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../../assets/../../assets/css/style.css?v=1.3" rel="stylesheet">
+    <link href="../../assets/css/medservices-app.css?v=20260724-6" rel="stylesheet">
+</head>
+<body>
+    <!-- Page Loading Animation -->
+    <div class="page-loader">
+        <div class="spinner-medical"></div>
+    </div>
+
+    <!-- App Wrapper -->
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="app-sidebar">
+            <div class="sidebar-logo">
+                <img src="../../assets/images/logo/logo.png" alt="Logo">
+                <span>HMCMS</span>
+            </div>
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" onclick="showToast('Navigation', 'Managing camps database is clicked')">
+                    <i class="fas fa-campground"></i>
+                    <span>Medical Camps</span>
+                </a>
+                <a href="#" class="menu-item" onclick="showToast('Navigation', 'Scheduling shifts for doctors')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Doctor Scheduling</span>
+                </a>
+                <a href="#" class="menu-item" onclick="showToast('Navigation', 'Health Workers assignments page')">
+                    <i class="fas fa-users"></i>
+                    <span>Health Workers</span>
+                </a>
+                <a href="#" class="menu-item" onclick="showToast('Navigation', 'Medicine inventory manager')">
+                    <i class="fas fa-pills"></i>
+                    <span>Medicine Inventory</span>
+                </a>
+                <a href="#" class="menu-item" onclick="showToast('Navigation', 'Exporting camp reports list')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Camp Reports</span>
+                </a>
+                <a href="#" class="menu-item" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item logout-trigger text-danger">
+                    <i class="fas fa-sign-out-alt text-danger"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="app-header d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-light p-2 border-0" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <!-- Search Bar -->
+                    <div class="search-box-wrapper d-none d-md-block">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="form-control" id="dashboardTableSearch" placeholder="Search medicines...">
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Live Time & Date -->
+                    <div id="headerClock" class="header-clock d-none d-lg-block me-3"></div>
+
+                    <!-- Messages Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-light rounded-circle position-relative p-2 border-0" type="button" data-bs-toggle="dropdown">
+                            <i class="far fa-envelope"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light" style="padding: 0.35em;">
+                                1
+                            </span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-3" style="width: 280px; border-radius: 12px;">
+                            <h6 class="mb-3 fw-bold">Recent Messages</h6>
+                            <div class="d-flex flex-column gap-2">
+                                <a href="#" class="text-decoration-none text-dark d-flex gap-2 p-2 rounded hover-bg-light">
+                                    <div class="flex-shrink-0"><i class="fas fa-circle text-primary mt-1" style="font-size: 8px;"></i></div>
+                                    <div>
+                                        <p class="mb-0 fw-bold small">Worker Alice</p>
+                                        <span class="text-muted small">Camp registrations has exceeded 200 today.</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-light rounded-circle position-relative p-2 border-0" type="button" data-bs-toggle="dropdown">
+                            <i class="far fa-bell"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning border border-light" style="padding: 0.35em;">
+                                4
+                            </span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-3" style="width: 320px; border-radius: 12px;">
+                            <h6 class="mb-3 fw-bold">Notifications</h6>
+                            <div class="d-flex flex-column gap-3">
+                                <div class="d-flex gap-2 align-items-start">
+                                    <span class="stat-icon warning p-1 rounded-circle flex-shrink-0"><i class="fas fa-campground fs-6"></i></span>
+                                    <div>
+                                        <p class="mb-0 fw-bold small">Upcoming Camp scheduled</p>
+                                        <span class="text-muted small">Camp Sunshine starts in 2 days.</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2 align-items-start">
+                                    <span class="stat-icon danger p-1 rounded-circle flex-shrink-0"><i class="fas fa-exclamation-triangle fs-6"></i></span>
+                                    <div>
+                                        <p class="mb-0 fw-bold small">Medicine Low Stock</p>
+                                        <span class="text-muted small">Paracetamol is below critical limit.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Profile Menu -->
+                    <div class="dropdown">
+                        <div class="profile-dropdown-btn" data-bs-toggle="dropdown">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150" alt="Camp Admin Profile">
+                            <div class="d-none d-lg-block">
+                                <h6 class="mb-0" id="navUsername" style="font-size: 0.85rem; font-weight: 600;">Sarah Jenkins</h6>
+                                <span class="text-muted small">Camp Admin</span>
+                            </div>
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2 p-2" style="border-radius: 10px;">
+                            <li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#editProfileModal"><i class="far fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#changePasswordModal"><i class="fas fa-key me-2"></i>Change Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 logout-trigger text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="content-body">
+                <!-- Welcome Section -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="mb-1 text-dark fw-bold">Camp Operations Control</h4>
+                        <p class="text-muted mb-0">Schedule shifts, inspect inventory, and coordinate health workers.</p>
+                    </div>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createCampModal">
+                        <i class="fas fa-plus me-2"></i>Create Medical Camp
+                    </button>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="row g-3 mb-4">
+                    <!-- Metrics Cards -->
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card blue h-100 p-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-muted small fw-semibold text-uppercase">Organized Camps</span>
+                                    <h3 class="mb-0 mt-1 fw-bold">24</h3>
+                                </div>
+                                <div class="stat-icon blue">
+                                    <i class="fas fa-campground"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card green h-100 p-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-muted small fw-semibold text-uppercase">Scheduled Doctors</span>
+                                    <h3 class="mb-0 mt-1 fw-bold">62 Slots</h3>
+                                </div>
+                                <div class="stat-icon green">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card teal h-100 p-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-muted small fw-semibold text-uppercase">Medicine Items</span>
+                                    <h3 class="mb-0 mt-1 fw-bold">8,240</h3>
+                                </div>
+                                <div class="stat-icon teal">
+                                    <i class="fas fa-pills"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="card stat-card warning h-100 p-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span class="text-muted small fw-semibold text-uppercase">Workers On-Call</span>
+                                    <h3 class="mb-0 mt-1 fw-bold">45</h3>
+                                </div>
+                                <div class="stat-icon warning">
+                                    <i class="fas fa-people-carry"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row g-4 mb-4">
+                    <!-- Chart 1: Medicine Distribution -->
+                    <div class="col-lg-6">
+                        <div class="card p-3 border-0 h-100">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <h6 class="mb-0 fw-bold">Medicine Category Distribution</h6>
+                                <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#addMedicineModal"><i class="fas fa-plus me-1"></i>Add</button>
+                            </div>
+                            <div style="height: 300px; position: relative;">
+                                <canvas id="medicineStockChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Chart 2: Camp status -->
+                    <div class="col-lg-6">
+                        <div class="card p-3 border-0 h-100">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <h6 class="mb-0 fw-bold">Camp Operations Status</h6>
+                                <span class="badge bg-light text-success">Updated Live</span>
+                            </div>
+                            <div style="height: 300px; position: relative;">
+                                <canvas id="campStatusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsive Tables -->
+                <div class="card border-0 mb-4">
+                    <div class="card-header bg-white border-0 py-3 d-flex align-items-center justify-content-between">
+                        <h6 class="mb-0 fw-bold text-dark">Medicine Inventory Stock Alert</h6>
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addMedicineModal">Restock Inventory</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light text-muted">
+                                <tr>
+                                    <th>Medicine Name</th>
+                                    <th>Category</th>
+                                    <th>Stock Level</th>
+                                    <th>Supplier</th>
+                                    <th>Expiry Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="fw-semibold text-dark">Paracetamol 500mg</span></td>
+                                    <td>Analgesics</td>
+                                    <td>120 Units</td>
+                                    <td>PharmaCare Corp</td>
+                                    <td>12/2027</td>
+                                    <td><span class="badge badge-warning">Low Stock</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="showToast('Restock', 'Requested restocking order from PharmaCare Corp')">Restock</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="fw-semibold text-dark">Amoxicillin 250mg</span></td>
+                                    <td>Antibiotics</td>
+                                    <td>1,240 Units</td>
+                                    <td>BioHealth Labs</td>
+                                    <td>08/2027</td>
+                                    <td><span class="badge badge-success">In Stock</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-light" disabled>Restock</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="fw-semibold text-dark">Cough syrup Cetirizine</span></td>
+                                    <td>Antihistamines</td>
+                                    <td>0 Units</td>
+                                    <td>Medvance Wholesale</td>
+                                    <td>04/2026</td>
+                                    <td><span class="badge badge-danger">Out of Stock</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="showToast('Emergency Restock', 'Dispatched urgent delivery request for Cetirizine')">Order Now</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="fw-semibold text-dark">Betadine Antiseptic</span></td>
+                                    <td>Disinfectant</td>
+                                    <td>840 Units</td>
+                                    <td>BioHealth Labs</td>
+                                    <td>11/2028</td>
+                                    <td><span class="badge badge-success">In Stock</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-light" disabled>Restock</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="app-footer">
+                <p class="mb-0">&copy; 2026 Healthcare & Medical Camp Management System | Developed for College Project</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modals System -->
+    <!-- 1. Edit Profile Modal -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="profileEditForm">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title fw-bold">Edit Profile Info</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" value="Sarah Jenkins" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" value="s.jenkins@hmcms.org" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" value="+1 (555) 014-9922" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" rows="2">Camps Operations Division, Sector 2, NY</textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Change Password Modal -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="changePasswordForm">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title fw-bold">Change Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="oldPassword" class="form-label">Old Password</label>
+                            <input type="password" class="form-control" id="oldPassword" placeholder="••••••••" required>
+                            <div class="invalid-feedback">Old password is required.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="newPassword" placeholder="Minimum 8 characters" required>
+                            <div class="invalid-feedback">Password must be at least 8 characters long.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" placeholder="••••••••" required>
+                            <div class="invalid-feedback">Passwords do not match.</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Create Camp Modal -->
+    <div class="modal fade" id="createCampModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form onsubmit="event.preventDefault(); bootstrap.Modal.getInstance(document.getElementById('createCampModal')).hide(); showToast('Success', 'Medical Camp scheduling request submitted!');">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title fw-bold"><i class="fas fa-campground text-primary me-2"></i>Create Medical Camp</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Camp Name</label>
+                            <input type="text" class="form-control" placeholder="e.g. Rural Health Camp Area C" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Location / Address</label>
+                            <input type="text" class="form-control" placeholder="e.g. Community Center, Sector B" required>
+                        </div>
+                        <div class="row">
+                            <div class="col mb-3">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col mb-3">
+                                <label class="form-label">End Date</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Target Services</label>
+                            <input type="text" class="form-control" placeholder="General consultation, Eye care, Vaccinations" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Camp</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Add Medicine Stock Modal -->
+    <div class="modal fade" id="addMedicineModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form onsubmit="event.preventDefault(); bootstrap.Modal.getInstance(document.getElementById('addMedicineModal')).hide(); showToast('Success', 'Medicine stock items successfully updated!');">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title fw-bold"><i class="fas fa-pills text-primary me-2"></i>Add Medicine Stock</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Medicine Name</label>
+                            <input type="text" class="form-control" placeholder="e.g. Paracetamol 500mg" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <input type="text" class="form-control" placeholder="e.g. Analgesics" required>
+                        </div>
+                        <div class="row">
+                            <div class="col mb-3">
+                                <label class="form-label">Stock Quantity</label>
+                                <input type="number" class="form-control" placeholder="500" required>
+                            </div>
+                            <div class="col mb-3">
+                                <label class="form-label">Expiry Date</label>
+                                <input type="text" class="form-control" placeholder="MM/YYYY" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Stock</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Dashboard JS -->
+    <script src="../../assets/../../assets/../../assets/js/dashboard.js"></script>
+    <!-- Charts Initialization -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Chart 1: Medicine Distribution
+            const ctx1 = document.getElementById('medicineStockChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Analgesics', 'Antibiotics', 'Antihistamines', 'Disinfectants'],
+                    datasets: [{
+                        data: [2500, 3100, 1200, 1440],
+                        backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#ef4444'],
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // Chart 2: Camp Operations Status
+            const ctx2 = document.getElementById('campStatusChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'pie',
+                data: {
+                    labels: ['Completed', 'Active', 'Planned'],
+                    datasets: [{
+                        data: [14, 4, 6],
+                        backgroundColor: ['#0d9488', '#2563eb', '#f59e0b'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

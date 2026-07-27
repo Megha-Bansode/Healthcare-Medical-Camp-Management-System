@@ -1,0 +1,22 @@
+<footer class="public-footer">
+    <div class="public-shell public-footer-cta">
+        <div><span>Community healthcare, made accessible</span><h2>Ready to find your next medical camp?</h2></div>
+        <a class="public-button public-button-primary" href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>modules/authentication/register.php">Register as a patient <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="public-shell public-footer-grid">
+        <div class="public-footer-about">
+            <a class="public-brand is-footer" href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>index.php"><span><img src="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>assets/images/clinical/swasthya-setu-3d.png" alt=""></span><strong>SwasthyaSetu<small>Healthcare & Medical Camps</small></strong></a>
+            <p>Connecting communities, healthcare professionals, and medical camps through accessible and coordinated care.</p>
+            <span class="public-footer-socials"><a href="#contact" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#contact" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="#contact" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></span>
+        </div>
+        <div><h2>Quick links</h2><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>index.php#mainContent">Home</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>index.php#about">About</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>index.php#services">Services</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>index.php#upcoming-camps">Medical camps</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>index.php#awareness">Health awareness</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>index.php#contact">Contact</a></div>
+        <div><h2>Patients</h2><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>modules/authentication/register.php">Register</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>index.php#upcoming-camps">Upcoming camps</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>modules/authentication/login.php">Medical reports</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>index.php#contact">FAQs</a></div>
+        <div><h2>Healthcare teams</h2><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>modules/authentication/login.php">Doctor login</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>modules/authentication/login.php">Camp management</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>modules/authentication/login.php">Health workers</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>modules/authentication/login.php">Reports</a><a href="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>modules/authentication/login.php">Analytics</a></div>
+        <div><h2>Contact</h2><span><i class="fa-solid fa-location-dot"></i> 45 Wellness Avenue, New Delhi</span><a href="tel:+911140002100"><i class="fa-solid fa-phone"></i> +91 11 4000 2100</a><a href="mailto:care@swasthyasetu.example"><i class="fa-solid fa-envelope"></i> care@swasthyasetu.example</a><a href="https://www.swasthyasetu.example"><i class="fa-solid fa-globe"></i> swasthyasetu.example</a><form class="public-newsletter"><label for="publicNewsletter">Health updates in your inbox</label><div><input id="publicNewsletter" type="email" placeholder="Email address" aria-label="Email address"><button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button></div></form></div>
+    </div>
+    <div class="public-shell public-footer-bottom" id="privacy"><span>&copy; <?= date('Y') ?> SwasthyaSetu Healthcare & Medical Camp Management System. All rights reserved.</span><span><a href="#privacy">Privacy Policy</a> · <a href="#privacy">Terms</a> · <a href="#privacy">Disclaimer</a> · Emergency: <a href="tel:108">108</a></span></div>
+</footer>
+<button class="public-back-to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="<?= htmlspecialchars($publicBasePath, ENT_QUOTES, 'UTF-8') ?>assets/js/public-landing.js?v=20260724-6"></script>
+</body>
+</html>
